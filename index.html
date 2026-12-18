@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#062419">
+<title>Shot</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #062419; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; }
+  .screen { display: flex; flex-direction: column; height: 100dvh; max-width: 720px; margin: 0 auto; padding: 8px 10px 12px; gap: 8px; }
+
+  /* header - the pad's own .ra-xghead */
+  .ra-xghead { display: flex; align-items: center; gap: 8px; flex: none; height: 30px; }
+  .ra-xgcrest { display: inline-flex; width: 24px; height: 24px; flex: none; }
+  .ra-xgcrest .cr { width: 24px; height: 24px; border-radius: 50%; background: #b3202a; border: 2px solid #fff;
+                    display: grid; place-items: center; font-size: 7px; font-weight: 800; color: #fff; letter-spacing: .3px; }
+  .ra-xghead b { font-size: 16px; font-weight: 800; color: #eef4fa; }
+  .ra-xghead i { font-style: normal; font-size: 11.5px; font-weight: 700; color: #9fb2c6; letter-spacing: .3px; }
+
+  .ra-xgcard { position: relative; border-radius: 0; overflow: hidden; flex: 1 1 auto; min-height: 0; }
+  .ra-xgpitch { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  .ra-xgpitch text { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+  .ra-xgout { display: flex; gap: 6px; flex: none; align-items: center; justify-content: center; }
+  .ra-xgres { flex: 1; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .3px; color: #6b7a8c; padding-right: 4px; }
+  .ra-xgstats { display: flex; gap: 7px; align-items: stretch; flex: none; }
+  .ra-xgstats > span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; background: #fff;
+    border-radius: 9px; padding: 4px 2px 3px; font-size: 8.5px; font-weight: 700; letter-spacing: .5px;
+    text-transform: uppercase; color: #8b97a6; box-shadow: 0 1px 3px #00122c1a; }
+  .ra-xgstats > span b { font-size: 15px; font-weight: 800; letter-spacing: 0; color: #003176; }
+  .ra-xgacts { display: flex; gap: 8px; flex: none; }
+  .ra-xgacts .ra-b { flex: 1 1 0; width: auto; min-height: 50px; height: 50px; font-size: 15px; border-radius: 15px;
+    border: 0; font-family: inherit; font-weight: 800; letter-spacing: .5px; }
+  .ra-xgacts .ra-xgsave { flex: 1.45; }
+  .ra-xgsave { background: #1f9d4d; color: #fff; }
+  .ra-xgsave:disabled { opacity: .4; filter: grayscale(.55); }
+  .ra-xglater { background: #d7dbdd; color: #1d2b33; }
+  .ra-xgclose { display: block; width: 100%; min-height: 56px; height: 56px; font-size: 11px; letter-spacing: .7px;
+    border: 0; border-radius: 15px; background: #2b3134; color: #e7ecee; font-family: inherit; font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <div class="ra-xghead">
+    <span class="ra-xgcrest"><span class="cr">ACM</span></span>
+    <b>Shot</b>
+    <i>AC Milan &middot; 46:03</i>
+  </div>
+
+  <div class="ra-xgcard">
+    <svg class="ra-xgpitch" id="pitch" viewBox="0 0 100 110" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="xgGrass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a3b2b"></stop>
+          <stop offset="1" stop-color="#0e4a34"></stop>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="100" height="110" fill="url(#xgGrass)"></rect>
+
+      <!-- the mowing stripes, exactly the pad's: 8 bands of 12.5, white/black at 0.035 -->
+      <g id="stripes"></g>
+
+      <!-- the three bands -->
+      <g pointer-events="none">
+        <rect x="0" y="30" width="100" height="25" fill="#3ddc84" fill-opacity="0.16"></rect>
+        <rect x="0.6" y="30.6" width="98.8" height="23.8" fill="none" stroke="#3ddc84" stroke-opacity="0.7" stroke-width="0.8"></rect>
+        <text x="4" y="44.1" font-size="4.6" font-weight="800" letter-spacing="0.4" fill="#ffffff" fill-opacity="0.9">CLOSE</text>
+        <text x="96" y="44.1" font-size="4.2" font-weight="700" text-anchor="end" fill="#ffffff" fill-opacity="0.75">8 m</text>
+
+        <rect x="0" y="55" width="100" height="26.6" fill="#ffc23d" fill-opacity="0.16"></rect>
+        <rect x="0.6" y="55.6" width="98.8" height="25.4" fill="none" stroke="#ffc23d" stroke-opacity="0.7" stroke-width="0.8"></rect>
+        <text x="4" y="69.9" font-size="4.6" font-weight="800" letter-spacing="0.4" fill="#ffffff" fill-opacity="0.9">IN BOX</text>
+        <text x="96" y="69.9" font-size="4.2" font-weight="700" text-anchor="end" fill="#ffffff" fill-opacity="0.75">14 m</text>
+
+        <rect x="0" y="81.6" width="100" height="28.4" fill="#4aa3ff" fill-opacity="0.16"></rect>
+        <rect x="0.6" y="82.2" width="98.8" height="27.2" fill="none" stroke="#4aa3ff" stroke-opacity="0.7" stroke-width="0.8"></rect>
+        <text x="4" y="97.4" font-size="4.6" font-weight="800" letter-spacing="0.4" fill="#ffffff" fill-opacity="0.9">LONG</text>
+        <text x="96" y="97.4" font-size="4.2" font-weight="700" text-anchor="end" fill="#ffffff" fill-opacity="0.75">25 m</text>
+      </g>
+
+      <!-- the goal: shaded area, net, thick white frame - the pad's own geometry -->
+      <g pointer-events="none">
+        <polygon points="25,15.3 75,15.3 75,30 25,30" fill="#ffffff" fill-opacity="0.07"></polygon>
+        <polygon points="25,15.3 30.5,13.7 69.5,13.7 75,15.3" fill="#ffffff" fill-opacity="0.1"></polygon>
+        <polygon points="25,15.3 30.5,13.7 30.5,25.6 25,30" fill="#ffffff" fill-opacity="0.09"></polygon>
+        <polygon points="75,15.3 69.5,13.7 69.5,25.6 75,30" fill="#ffffff" fill-opacity="0.05"></polygon>
+        <g stroke="rgba(255,255,255,.34)" stroke-width="0.22" id="netV"></g>
+        <g stroke="rgba(255,255,255,.34)" stroke-width="0.2" id="netH"></g>
+        <g stroke="#ffffff" stroke-linecap="round" fill="none">
+          <line x1="25" y1="15.3" x2="75" y2="15.3" stroke-width="4.6"></line>
+          <line x1="25" y1="15.3" x2="25" y2="30" stroke-width="4.6"></line>
+          <line x1="75" y1="15.3" x2="75" y2="30" stroke-width="4.6"></line>
+          <line x1="30.5" y1="13.7" x2="69.5" y2="13.7" stroke-width="0.8" stroke-opacity="0.75"></line>
+          <line x1="30.5" y1="13.7" x2="30.5" y2="25.6" stroke-width="0.8" stroke-opacity="0.75"></line>
+          <line x1="69.5" y1="13.7" x2="69.5" y2="25.6" stroke-width="0.8" stroke-opacity="0.75"></line>
+          <line x1="25" y1="15.3" x2="30.5" y2="13.7" stroke-width="0.7" stroke-opacity="0.7"></line>
+          <line x1="75" y1="15.3" x2="69.5" y2="13.7" stroke-width="0.7" stroke-opacity="0.7"></line>
+          <line x1="25" y1="30" x2="30.5" y2="25.6" stroke-width="0.7" stroke-opacity="0.5"></line>
+          <line x1="75" y1="30" x2="69.5" y2="25.6" stroke-width="0.7" stroke-opacity="0.5"></line>
+        </g>
+        <line x1="0" y1="30" x2="100" y2="30" stroke="#ffffff" stroke-opacity="0.85" stroke-width="0.9"></line>
+      </g>
+
+      <!-- the box and the arc -->
+      <g fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.45" pointer-events="none">
+        <rect x="8" y="30" width="84" height="17.2"></rect>
+        <rect x="-13" y="30" width="126" height="51.6"></rect>
+        <path d="M27.2 81.6 A 28.6 28.6 0 0 0 72.8 81.6"></path>
+      </g>
+
+      <!-- the shot marker: filled dot inside a dashed ring, the pad's own shape -->
+      <g id="marker" pointer-events="none" transform="translate(50,22)">
+        <circle r="4.6" fill="none" stroke="#ffc23d" stroke-width="0.7" stroke-dasharray="1.5 1.5" opacity="0.85"></circle>
+        <circle r="1.7" fill="#ffc23d" opacity="0.8"></circle>
+      </g>
+    </svg>
+  </div>
+
+  <div class="ra-xgout"><span class="ra-xgres" id="note">Last shot: Woodwork at 5.7 m - press where he shot</span></div>
+
+  <div class="ra-xgstats">
+    <span><b id="m">&ndash;</b>Metres</span>
+    <span><b id="a">&ndash;</b>Angle</span>
+    <span><b id="x">&ndash;</b>xG</span>
+  </div>
+
+  <div class="ra-xgacts">
+    <button class="ra-b ra-xgsave" id="save" type="button" disabled>SAVE</button>
+    <button class="ra-b ra-xglater" type="button">FILL LATER</button>
+  </div>
+  <button class="ra-xgclose" type="button">CLOSE</button>
+</div>
+
+<script>
+(function () {
+  // the mowing stripes: 8 bands of 12.5 across, alternating white and black at 0.035
+  var g = document.getElementById('stripes');
+  for (var i = 0; i < 8; i++) {
+    var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    r.setAttribute('x', i * 12.5); r.setAttribute('y', 0);
+    r.setAttribute('width', 12.5); r.setAttribute('height', 110);
+    r.setAttribute('fill', i % 2 ? '#ffffff' : '#000000');
+    r.setAttribute('opacity', '0.035');
+    g.appendChild(r);
+  }
+  // the net: the pad's own grid inside the goal mouth
+  var nv = document.getElementById('netV'), nh = document.getElementById('netH');
+  for (var k = 1; k <= 8; k++) {
+    var x = 30.5 + k * (69.5 - 30.5) / 9;
+    var l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', x); l.setAttribute('y1', 13.7); l.setAttribute('x2', x); l.setAttribute('y2', 25.6);
+    nv.appendChild(l);
+  }
+  for (var j = 1; j <= 5; j++) {
+    var y = 13.7 + j * (25.6 - 13.7) / 6;
+    var h = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    h.setAttribute('x1', 30.5); h.setAttribute('y1', y); h.setAttribute('x2', 69.5); h.setAttribute('y2', y);
+    nh.appendChild(h);
+  }
+
+  // a mockup: pressing the pitch puts the marker there and reads out the numbers.
+  // Nothing is sent anywhere - there is no network call in this file.
+  var pitch = document.getElementById('pitch');
+  var marker = document.getElementById('marker');
+  var m = document.getElementById('m'), a = document.getElementById('a'), x = document.getElementById('x');
+  var note = document.getElementById('note');
+  var COLOURS = { On: '#c8ff3d', Woodwork: '#ffc23d', Blocked: '#b46bff', Off: '#ff6b3d' };
+  function metres(py) {
+    if (py <= 55) return 8 * (py - 30) / 25;
+    if (py <= 81.6) return 8 + 6 * (py - 55) / 26.6;
+    return 14 + 11 * (py - 81.6) / 28.4;
+  }
+  function place(ev) {
+    var r = pitch.getBoundingClientRect();
+    var px = (ev.clientX - r.left) / r.width * 100;
+    var py = (ev.clientY - r.top) / r.height * 110;
+    px = Math.max(2, Math.min(98, px)); py = Math.max(6, Math.min(108, py));
+    marker.setAttribute('transform', 'translate(' + px.toFixed(1) + ',' + py.toFixed(1) + ')');
+    var d = Math.sqrt(Math.pow(metres(py), 2) + Math.pow((px - 50) * 0.34, 2));
+    var ang = Math.round(Math.abs(Math.atan2((px - 50) * 0.34, Math.max(0.1, metres(py))) * 180 / Math.PI));
+    var xg = Math.max(0.01, Math.min(0.95, 0.95 * Math.exp(-d / 7)));
+    m.textContent = d.toFixed(1);
+    a.textContent = ang + '\u00b0';
+    x.textContent = xg.toFixed(2);
+    note.textContent = 'Shot placed at ' + d.toFixed(1) + ' m';
+  }
+  var save = document.getElementById('save');
+  pitch.addEventListener('pointerdown', function (e) { place(e); if (save) save.disabled = false; });
+})();
+</script>
+</body>
+</html>
