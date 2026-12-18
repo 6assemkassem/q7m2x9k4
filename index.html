@@ -282,7 +282,11 @@
     trail.setAttribute('opacity', '1');
     endmark.setAttribute('opacity', '0');
     ball.setAttribute('opacity', '0');
-    blankNumbers();                      // the numbers must not show while dragging
+    // the numbers describe where he shot from, so they fill at the press
+    m.textContent = metres(p.y).toFixed(1);
+    a.textContent = angle(p.x, p.y) + '\u00b0';
+    x.textContent = xg(p.x, p.y).toFixed(2);
+    save.disabled = false;
     note.textContent = 'Drag to the goal';
   });
 
@@ -303,11 +307,6 @@
     trail.setAttribute('stroke', colour);
     endhalo.setAttribute('fill', colour); endhalo.setAttribute('cx', p.x); endhalo.setAttribute('cy', p.y);
     enddot.setAttribute('fill', colour); enddot.setAttribute('cx', p.x); enddot.setAttribute('cy', p.y);
-    // the numbers describe where he shot from, and they fill only now
-    m.textContent = metres(from.y).toFixed(1);
-    a.textContent = angle(from.x, from.y) + '\u00b0';
-    x.textContent = xg(from.x, from.y).toFixed(2);
-    save.disabled = false;
     fly(from, p, res, function () { note.textContent = 'Shot ' + res; });
     closeSheet();
   }
