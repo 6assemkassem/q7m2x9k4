@@ -204,14 +204,17 @@
     var d = Math.sqrt(Math.pow(metres(py), 2) + Math.pow((px - 50) * 0.34, 2));
     return Math.max(0.01, Math.min(0.95, 0.95 * Math.exp(-d / 7)));
   }
-  // the release point decides it
+  // the release point decides it - the rule copied from the real component
+  // (reporter-full-xg): in front of the line is Blocked, the posts and the bar
+  // within 1.2 are Woodwork, inside the frame is On, everything else is Off
+  var Z = 1.2;
   function resultAt(px, py) {
-    var inMouth = px > MOUTH.x0 && px < MOUTH.x1 && py > MOUTH.yT && py < MOUTH.yB;
-    if (inMouth) return 'On';
-    var onFrame = px >= GOAL.x0 - 1 && px <= GOAL.x1 + 1 && py >= GOAL.yT - 1.5 && py <= GOAL.yB + 1;
-    if (onFrame) return 'Woodwork';
-    if (py > GOAL.yB + 1) return (metres(py) <= 8 ? 'Blocked' : 'Off');
-    return 'Off';
+    if (py > GOAL.yB + 0.15) return 'Blocked';
+    var post = (Math.abs(px - GOAL.x0) <= Z || Math.abs(px - GOAL.x1) <= Z) && py >= GOAL.yT - Z && py <= GOAL.yB + 0.8;
+    var bar = Math.abs(py - GOAL.yT) <= Z && px >= GOAL.x0 - Z && px <= GOAL.x1 + Z;
+    if (post || bar) return 'Woodwork';
+    var inside = px > GOAL.x0 && px < GOAL.x1 && py > GOAL.yT && py <= GOAL.yB + 0.35;
+    return inside ? 'On' : 'Off';
   }
   function blankNumbers() { m.textContent = '\u2013'; a.textContent = '\u2013'; x.textContent = '\u2013'; save.disabled = true; }
 
